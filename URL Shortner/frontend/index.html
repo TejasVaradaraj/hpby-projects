@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>URL Shortener</h1>
+    <p class="subtitle">Paste a long URL to get a short, clickable link.</p>
+
+    <form id="shorten-form">
+      <label for="url-input">Long URL</label>
+      <div class="row">
+        <input
+          id="url-input"
+          type="url"
+          name="url"
+          placeholder="https://www.example.com/very/long/path"
+          required
+          autocomplete="url"
+        />
+        <button type="submit" id="submit-btn">Shorten</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" hidden></p>
+
+    <section id="result" class="result" hidden>
+      <h2>Your short URL</h2>
+      <a id="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <p class="hint">Click the link to open the original URL (GET redirect).</p>
+    </section>
+
+    <section id="history" class="history" hidden>
+      <h2>This session</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
